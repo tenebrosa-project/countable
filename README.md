@@ -3,6 +3,7 @@
 [![Release](https://img.shields.io/github/v/release/tenebrosa-project/countable?label=version)](https://github.com/tenebrosa-project/countable/releases)
 [![Build](https://github.com/tenebrosa-project/countable/actions/workflows/build.yml/badge.svg)](https://github.com/tenebrosa-project/countable/actions/workflows/build.yml)
 [![License](https://img.shields.io/github/license/tenebrosa-project/countable)](LICENSE)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Download-orange?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/countable)
 
 A NeoForge 1.21.1 library mod for items that stack without an explicit limit. It adds no content by itself. The mod stores the real amount in the `countable:amount` data component (`long`) while keeping the vanilla item stack count at `1`, letting a single stack represent very large quantities.
 

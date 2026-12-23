@@ -20,6 +20,7 @@ version on the jar file, not part of the semver version.
 ### Documentation
 
 - Standardized `README.md` and `CHANGELOG.md` to the workspace documentation format.
+- Added the CurseForge badge to `README.md` ahead of project approval.
 - Documented hard stack limits (JSON, constructor, programmatic registration) and the "strictest wins" semantics.
 
 ## [1.0.0] - 2026-12-20
