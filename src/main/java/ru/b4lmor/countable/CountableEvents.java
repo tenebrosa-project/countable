@@ -152,13 +152,14 @@ public final class CountableEvents {
             source.sendFailure(Component.literal("Item is not countable (add it to #countable:countable)"));
             return 0;
         }
-        if (limit < Long.MAX_VALUE) Countables.setLimit(prototype, limit);
+        Countables.setLimit(prototype, limit);
+        long effectiveLimit = Countables.limitOf(prototype);
         for (ServerPlayer target : targets) {
             Countables.give(target, prototype, amount);
         }
         source.sendSuccess(() -> Component.literal(
                 "Gave " + amount + " to " + targets.size() + " player(s)"
-                        + (limit < Long.MAX_VALUE ? " (limit " + limit + ")" : "")), true);
+                        + (effectiveLimit < Long.MAX_VALUE ? " (hard stack limit " + effectiveLimit + ")" : "")), true);
         return targets.size();
     }
 }

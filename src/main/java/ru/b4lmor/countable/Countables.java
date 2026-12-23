@@ -1,5 +1,6 @@
 package ru.b4lmor.countable;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -31,7 +32,14 @@ public final class Countables {
     /** Лимит единиц в одном стеке. Отсутствие компонента означает отсутствие лимита. */
     public static long limitOf(ItemStack stack) {
         if (stack.isEmpty() || !isCountable(stack)) return stack.getMaxStackSize();
-        return Math.max(1L, stack.getOrDefault(Countable.LIMIT.get(), Long.MAX_VALUE));
+        long itemCap = StackLimits.itemLimitOf(stack.getItem());
+        long component = stack.getOrDefault(Countable.LIMIT.get(), Long.MAX_VALUE);
+        return Math.max(1L, Math.min(component, itemCap));
+    }
+
+    /** Жёсткий item-level лимит (JSON / register / конструктор CountableItem), не зависящий от стека. Long.MAX_VALUE = нет лимита. */
+    public static long itemLimitOf(ItemStack stack) {
+        return stack.isEmpty() ? Long.MAX_VALUE : StackLimits.itemLimitOf(stack.getItem());
     }
 
     /** Сколько единиц ещё можно добавить в стек с учётом лимита. */
@@ -62,7 +70,7 @@ public final class Countables {
 
     public static ItemStack of(Item item, long amount, long limit) {
         ItemStack stack = new ItemStack(item);
-        stack.set(Countable.LIMIT.get(), Math.max(1L, limit));
+        setLimit(stack, limit);
         setTotal(stack, Math.min(amount, Math.max(1L, limit)));
         return stack;
     }
@@ -82,8 +90,20 @@ public final class Countables {
     }
 
     public static void setLimit(ItemStack stack, long limit) {
-        if (limit >= Long.MAX_VALUE) stack.remove(Countable.LIMIT.get());
-        else stack.set(Countable.LIMIT.get(), Math.max(1L, limit));
+        long cap = StackLimits.itemLimitOf(stack.getItem());
+        long clamped = Math.min(Math.max(1L, limit), cap);
+        if (clamped >= Long.MAX_VALUE) stack.remove(Countable.LIMIT.get());
+        else stack.set(Countable.LIMIT.get(), clamped);
+    }
+
+    /** Программная регистрация жёсткого лимита предмета (минимум с уже объявленными). */
+    public static void registerItemLimit(net.minecraft.world.item.Item item, long limit) {
+        StackLimits.register(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item), limit);
+    }
+
+    /** Программная регистрация жёсткого лимита предмета по id ресурса. */
+    public static void registerItemLimit(ResourceLocation itemId, long limit) {
+        StackLimits.register(itemId, limit);
     }
 
     /** Один предмет и одинаковые компоненты (кроме количества и лимита). */

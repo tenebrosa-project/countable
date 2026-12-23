@@ -5,8 +5,8 @@
   "mixins": [
     "AbstractContainerMenuMixin",
     "InventoryMixin",
-    "ItemStackMixin",
-    "ItemEntityMixin"
+    "ItemEntityMixin",
+    "ItemStackMixin"
   ],
   "client": [
     "AbstractContainerScreenMixin"

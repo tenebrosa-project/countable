@@ -31,7 +31,7 @@ authors="b4lmor"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Library for items that stack without an explicit limit. Adds no content on its own.
+Adds huge or unlimited stacks for selected items, with optional hard per-item stack limits configurable via datapacks. Adds no content of its own.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
