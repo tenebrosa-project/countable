@@ -11,7 +11,7 @@ version on the jar file, not part of the semver version.
 ### Added
 
 - Hard per-item stack limits: a cap on units per stack that does not depend on the stack itself. Sources (the strictest wins, a declared cap can never be raised):
-  - `data/<namespace>/countable/stack_limits.json` (read on the server at startup and on `/reload`; clients receive it via the `countable:limits_sync` packet on login and after `/reload`), e.g. `{"minecraft:arrow": 100}`; the mod ships `minecraft:arrow` capped at 100 as an example.
+  - `data/<namespace>/countable/stack_limits.json` (read on the server at startup and on `/reload`; clients receive it via the `countable:limits_sync` packet on login and after `/reload`), e.g. `{"minecraft:arrow": 100}`.
   - `CountableItem(Properties, long)` constructor for your own items.
   - `Countables.registerItemLimit(Item, long)` / `Countables.registerItemLimit(ResourceLocation, long)` in code (survives `/reload`).
 - `Countables.itemLimitOf(ItemStack)` to read the item-level hard cap.
@@ -36,3 +36,4 @@ version on the jar file, not part of the semver version.
 - `ItemStack` behavior adjustments for countable stacks (unit-based grow/shrink/split/copy semantics).
 - Client amount overlay and tooltip amount display.
 - `/countable give` command for granting large amounts.
+- Double-click collection in inventories (`PICKUP_ALL`) moves whole stacks of matching countable items instead of a single unit per slot, respecting hard stack limits.

@@ -84,7 +84,6 @@ The strictest declared value wins across all sources (JSON files in every namesp
   to change an existing entry, ship a file for the same namespace with the new value (strictest value wins across namespaces).
 - The cap only takes effect for countable items (in `#countable:countable` or a `CountableItem` subclass).
 - Existing stacks created above the cap are clamped down on the next normalization (slot interaction, player tick).
-- The mod ships `minecraft:arrow` capped at 100 as an example.
 
 ## API / For Mod Developers
 

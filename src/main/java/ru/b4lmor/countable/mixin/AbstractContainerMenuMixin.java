@@ -102,13 +102,18 @@ public abstract class AbstractContainerMenuMixin {
         if (clicked.hasItem() && clicked.mayPickup(player)) return;
 
         for (Slot slot : self.slots) {
+            long free = Countables.space(carried);
+            if (free <= 0) break;
             ItemStack stack = slot.getItem();
             if (!Countables.canMerge(carried, stack) || !slot.mayPickup(player)
-                    || !self.canTakeItemForPickAll(carried, slot)
-                    || Countables.space(carried) <= 0) continue;
-            ItemStack taken = slot.safeTake(stack.getCount(), Integer.MAX_VALUE, player);
-            Countables.move(taken, carried, Long.MAX_VALUE);
-            if (Countables.space(carried) <= 0) break;
+                    || !self.canTakeItemForPickAll(carried, slot)) continue;
+            long moved = Math.min(free, Countables.total(stack));
+            if (moved <= 0) continue;
+            ItemStack taken = Countables.copyWithTotal(stack, moved);
+            Countables.move(stack, carried, moved);
+            if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+            slot.setChanged();
+            slot.onTake(player, taken);
         }
     }
 
